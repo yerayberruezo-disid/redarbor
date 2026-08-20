@@ -1,0 +1,32 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${API_PORT:-8080}:80"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Docker
+      ASPNETCORE_URLS: http://+:80
+      ConnectionStrings__RedarborDatabase: "Server=sqlserver,1433;Database=${SQLSERVER_DATABASE};User Id=${SQLSERVER_USER};Password=${SQLSERVER_PASSWORD};TrustServerCertificate=True;Encrypt=False"
+      Authentication__Issuer: ${AUTH_ISSUER}
+      Authentication__Audience: ${AUTH_AUDIENCE}
+      Authentication__SigningKey: ${AUTH_SIGNING_KEY}
+      Authentication__TokenExpirationMinutes: ${AUTH_TOKEN_EXPIRATION_MINUTES}
+      Authentication__TestUser__Username: ${AUTH_TEST_USERNAME}
+      Authentication__TestUser__Password: ${AUTH_TEST_PASSWORD}
+    depends_on:
+      - sqlserver
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    ports:
+      - "${SQLSERVER_PORT:-1433}:1433"
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SQLSERVER_PASSWORD}
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+
+volumes:
+  sqlserver-data:

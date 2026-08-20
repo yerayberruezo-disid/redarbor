@@ -1,0 +1,11 @@
+global using Dapper;
+global using Microsoft.Data.SqlClient;
+global using Microsoft.EntityFrameworkCore;
+global using Microsoft.EntityFrameworkCore.Metadata.Builders;
+global using Microsoft.Extensions.Configuration;
+global using Microsoft.Extensions.DependencyInjection;
+global using Redarbor.Application.Abstractions.Persistence;
+global using Redarbor.Domain.Entities;
+global using Redarbor.Infrastructure.Persistence.Dapper;
+global using Redarbor.Infrastructure.Persistence.EntityFramework;
+global using Redarbor.Infrastructure.Persistence.EntityFramework.Repositories;
